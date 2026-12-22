@@ -30,6 +30,9 @@ const pool = new Pool({
 const app = express();
 
 app.disable("x-powered-by");
+// Render/Cloudflare sit behind a trusted reverse proxy. This lets
+// express-rate-limit derive the real client IP from X-Forwarded-For.
+app.set("trust proxy", 1);
 app.use(helmet({
   contentSecurityPolicy: isProduction ? undefined : false,
   crossOriginEmbedderPolicy: false,
