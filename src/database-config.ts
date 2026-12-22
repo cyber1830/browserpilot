@@ -11,6 +11,9 @@ export function databaseConnectionString(env = process.env): string {
 }
 
 export function databaseSsl(env = process.env): ConnectionOptions | undefined {
+  if (env.DATABASE_SSL_REJECT_UNAUTHORIZED === "false") {
+    return { rejectUnauthorized: false };
+  }
   if (env.SUPABASE_DATABASE_URL) {
     const rootCertBase64 = env.SUPABASE_DB_SSL_ROOT_CERT_BASE64;
     if (rootCertBase64) {
