@@ -157,17 +157,19 @@ function cookieToken(req: Request): string | undefined {
 
 function setSessionCookie(res: Response, token: string): void {
   const secure = isProduction ? "; Secure" : "";
+  const sameSite = isProduction ? "None" : "Strict";
   res.setHeader(
     "Set-Cookie",
-    `mini_e2e_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_DAYS * 86400}${secure}`,
+    `mini_e2e_session=${encodeURIComponent(token)}; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=${SESSION_DAYS * 86400}${secure}`,
   );
 }
 
 function clearSessionCookie(res: Response): void {
   const secure = isProduction ? "; Secure" : "";
+  const sameSite = isProduction ? "None" : "Strict";
   res.setHeader(
     "Set-Cookie",
-    `mini_e2e_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secure}`,
+    `mini_e2e_session=; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=0${secure}`,
   );
 }
 

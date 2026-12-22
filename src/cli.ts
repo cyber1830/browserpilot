@@ -28,7 +28,7 @@ async function executeScenario(file: string, headed: boolean): Promise<Benchmark
   }));
   const url = /^https?:/.test(s.url) ? s.url : pathToFileURL(resolve(dirname(file), s.url)).href;
   const llm = new OpenAIProvider(LLM_MODEL, LLM_API_KEY, LLM_BASE_URL || undefined);
-  const cache = await new ActionCache(".mini-e2e/cache.json").load();
+  const cache = await new ActionCache(".browserpilot/cache.json").load();
   const db = new RunDatabase();
   const runId = db.start(s.name || file);
   const agent = new Agent(await BrowserSession.launch(!headed), llm, cache, vars);
@@ -61,8 +61,8 @@ async function executeScenario(file: string, headed: boolean): Promise<Benchmark
         passed = false;
         failedStep = label;
         console.log(`[FAIL] ${label}`);
-        await mkdir(".mini-e2e/reports", { recursive: true });
-        await agent.browser.screenshot(`.mini-e2e/reports/failure-${runId}.png`);
+        await mkdir(".browserpilot/reports", { recursive: true });
+        await agent.browser.screenshot(`.browserpilot/reports/failure-${runId}.png`);
         db.addStep(runId, {
           sequence, action: Object.keys(step)[0],
           input: JSON.stringify(step), output: "{}", status: "failed",
@@ -128,7 +128,7 @@ program.command("replay <scenario>").option("--headed").action(async (file, opts
 
 program.command("init").option("--force").action(async (opts) => {
   await mkdir("examples", { recursive: true });
-  await mkdir(".mini-e2e", { recursive: true });
+  await mkdir(".browserpilot", { recursive: true });
   const target = resolve("examples/login.json");
   await writeFile(target, JSON.stringify({
     name: "Login smoke test",
@@ -141,7 +141,7 @@ program.command("init").option("--force").action(async (opts) => {
       { expectText: "Dashboard" },
     ],
   }, null, 2));
-  console.log(`Initialized BrowserPilot workspace at ${resolve(".mini-e2e")}`);
+  console.log(`Initialized BrowserPilot workspace at ${resolve(".browserpilot")}`);
   console.log(`Created ${target}`);
 });
 

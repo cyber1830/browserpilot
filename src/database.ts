@@ -31,7 +31,7 @@ export interface TestStepRecord {
 export class RunDatabase {
   readonly db: Database.Database;
 
-  constructor(file = ".mini-e2e/history.sqlite") {
+  constructor(file = ".browserpilot/history.sqlite") {
     mkdirSync(dirname(file), { recursive: true });
     this.db = new Database(file);
     this.db.exec(`

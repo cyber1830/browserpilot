@@ -68,3 +68,6 @@ browser worker remain on Render; only the static React dashboard is on Cloudflar
 Free hosting caveats: Render can sleep when idle, Cloudflare Pages does not run the persistent
 Playwright server, and Supabase/Render free limits are intended for demos rather than public
 multi-tenant production.
+
+The production session cookie is `SameSite=None; Secure` so the Cloudflare dashboard can call
+the Render API across origins. Keep `FRONTEND_ORIGIN` restricted to the exact dashboard URL.

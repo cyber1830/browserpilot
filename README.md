@@ -232,9 +232,9 @@ textboxes, checkboxes, and comboboxes.
 
 ## Storage
 
-- `.mini-e2e/cache.json`: verified action replay data
-- `.mini-e2e/history.sqlite`: run and step history
-- `.mini-e2e/reports/`: failure screenshots
+- `.browserpilot/cache.json`: verified action replay data
+- `.browserpilot/history.sqlite`: run and step history
+- `.browserpilot/reports/`: failure screenshots
 
 These paths are local and ignored by Git.
 
