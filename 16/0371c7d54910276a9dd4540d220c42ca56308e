@@ -1,0 +1,109 @@
+README.md
+  s_88901348c86853::t_45bfa0547f0dba 235-237
+docker-compose.yml
+  s_88901348c86853::t_45bfa0547f0dba 11,19
+docs/cloudflare-render-deploy.md
+  s_88901348c86853::t_9b1a4a533bf136 71-73
+docs/reliability.md
+  s_88901348c86853::t_45bfa0547f0dba 7
+src/cli.ts
+  s_88901348c86853::t_45bfa0547f0dba 31,64-65,131,144
+src/database.ts
+  s_88901348c86853::t_45bfa0547f0dba 34
+src/server.ts
+  s_88901348c86853::t_9b1a4a533bf136 160,163,169,172
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "160371c7d54910276a9dd4540d220c42ca56308e",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:b6976f9256fd217172b8ceaa068f257b2fcaa294baa6d37eb0ba5f3a6842a8ce",
+      "total_additions": 19,
+      "total_deletions": 14,
+      "accepted_lines": 19,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_c4524a1cdd6281": {
+      "author": "cyber1830 <sahilsoni1418@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:b6976f9256fd217172b8ceaa068f257b2fcaa294baa6d37eb0ba5f3a6842a8ce",
+      "stats": {
+        "total_additions": 19,
+        "total_deletions": 14,
+        "accepted_lines": 19,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "README.md": {
+            "total_additions": 3,
+            "total_deletions": 3,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "docker-compose.yml": {
+            "total_additions": 2,
+            "total_deletions": 2,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "docs/cloudflare-render-deploy.md": {
+            "total_additions": 3,
+            "total_deletions": 0,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "docs/reliability.md": {
+            "total_additions": 1,
+            "total_deletions": 1,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "src/cli.ts": {
+            "total_additions": 5,
+            "total_deletions": 5,
+            "accepted_lines": 5,
+            "overriden_lines": 0
+          },
+          "src/database.ts": {
+            "total_additions": 1,
+            "total_deletions": 1,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "src/server.ts": {
+            "total_additions": 4,
+            "total_deletions": 2,
+            "accepted_lines": 4,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"160371c7d54910276a9dd4540d220c42ca56308e","tree":"bbeea024206c431bf53bb6376fd1a58c003d6a00","files":{"README.md":"ee893b36f68c22e424c264764a0462ca95a23a8a","docker-compose.yml":"741f610f8bba296d63f869181f35da654323403c","docs/cloudflare-render-deploy.md":"70b93557da7168ad9ce611282995439594c74b67","docs/reliability.md":"4385ae3a173a48b253db19e8c8338cc768b1e26b","src/cli.ts":"8e0020df0821d03fcd62b8aa4674cfbee156fead","src/database.ts":"cdf0b2087311ef0e61a0974da6639b1d9e7fb85d","src/server.ts":"d2da80c1d6ce2efc10bd97084bb48d43ca310e97"},"digest":"11764df5935966c1c3a0d01a455a82a9939a446405c477b5a9b0a62e498bcc4f"}
+}
