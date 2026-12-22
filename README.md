@@ -144,6 +144,9 @@ them in Vercel `VITE_*` variables. Configure Railway CORS to allow the Vercel do
 For a free-demo alternative, use Cloudflare Pages for the dashboard and Render for the
 Playwright API. Follow the complete [Cloudflare + Render deployment guide](docs/cloudflare-render-deploy.md).
 
+The Cloudflare Workers static-assets deployment uses `wrangler.jsonc` and serves the built
+dashboard from `apps/web/dist`.
+
 ## Configure
 
 Copy `.env.example` to `.env` and set an OpenAI-compatible API key and model:
