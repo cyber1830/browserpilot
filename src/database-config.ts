@@ -12,6 +12,20 @@ export function databaseConnectionString(env = process.env): string {
 
 export function databaseSsl(env = process.env): ConnectionOptions | undefined {
   if (env.SUPABASE_DATABASE_URL) {
+    const rootCertBase64 = env.SUPABASE_DB_SSL_ROOT_CERT_BASE64;
+    if (rootCertBase64) {
+      const normalized = rootCertBase64.replace(/\s/g, "");
+      const certificate = Buffer.from(normalized, "base64").toString("utf8");
+      if (
+        !normalized ||
+        Buffer.from(certificate, "utf8").toString("base64") !== normalized ||
+        !certificate.includes("-----BEGIN CERTIFICATE-----")
+      ) {
+        throw new Error("SUPABASE_DB_SSL_ROOT_CERT_BASE64 must contain a base64-encoded PEM certificate");
+      }
+      return { ca: certificate, rejectUnauthorized: true };
+    }
+
     const rootCertPath = env.SUPABASE_DB_SSL_ROOT_CERT;
     if (rootCertPath) {
       return {
@@ -20,7 +34,9 @@ export function databaseSsl(env = process.env): ConnectionOptions | undefined {
       };
     }
     if (env.NODE_ENV === "production") {
-      throw new Error("SUPABASE_DB_SSL_ROOT_CERT is required for production Supabase connections");
+      throw new Error(
+        "Set SUPABASE_DB_SSL_ROOT_CERT or SUPABASE_DB_SSL_ROOT_CERT_BASE64 for production Supabase connections",
+      );
     }
     return { rejectUnauthorized: false };
   }

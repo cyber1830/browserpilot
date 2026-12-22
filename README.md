@@ -20,6 +20,8 @@ exposing it to customers.
 - Placeholder variables for safe secret handling
 - SQLite run and step history
 - JSON action cache
+- Machine-readable per-run traces (`RunTrace`) for debugging and CI artifacts
+- Pluggable `ExecutionEngine` contract, ready for web, Android, and iOS engines
 - Scenario reports and failure screenshots
 - Repeat runs and benchmark summaries
 - Hosted dashboard with account login and provider/model selection
@@ -72,11 +74,41 @@ automatically applies its SQL migrations at startup. Use the direct connection U
 session-mode pooler URI; transaction-mode poolers do not support the session-level
 advisory lock used by migrations. For production, download the database CA certificate
 from **Project Settings > Database > SSL Configuration** and set its file path in
-`SUPABASE_DB_SSL_ROOT_CERT`; local development uses encrypted TLS without certificate
-verification. Keep the URI private and do not use a Supabase `service_role` key in the
-browser. Supabase Auth and Storage are not required by this app: account sessions and
+`SUPABASE_DB_SSL_ROOT_CERT` or set the base64-encoded PEM in
+`SUPABASE_DB_SSL_ROOT_CERT_BASE64`; local development uses encrypted TLS without
+certificate verification. Keep the URI private and do not use a Supabase `service_role` key
+in the browser. Supabase Auth and Storage are not required by this app: account sessions and
 encrypted provider credentials are currently handled by the existing server and PostgreSQL
 schema.
+
+## Deploy a private demo
+
+The app runs a persistent Express API and Playwright Chromium worker, so deploy it as a
+container service rather than a serverless function. Railway can deploy the included
+`Dockerfile` directly from the `main` branch on GitHub:
+
+1. Create a Railway project and choose **Deploy from GitHub repo**.
+2. Select `cyber1830/browserpilot`. Railway builds the Dockerfile and runs `npm start`.
+3. Add these Railway variables:
+
+   - `SUPABASE_DATABASE_URL`: Supabase **Session pooler** URI (port `5432`).
+   - `SUPABASE_DB_SSL_ROOT_CERT_BASE64`: base64-encoded Supabase database CA PEM.
+   - `APP_ENCRYPTION_KEY`: generate a new 32-byte base64 key and keep it in Railway only.
+   - `NODE_ENV`: `production`.
+
+   Railway supplies `PORT`. The app applies migrations at startup. Check
+   `https://<your-domain>/api/health` after the deployment.
+
+To encode the downloaded Supabase CA file on Windows:
+
+```powershell
+node -e "process.stdout.write(require('node:fs').readFileSync('supabase-ca.crt').toString('base64'))"
+```
+
+Paste that output into the Railway variable; never commit the certificate or deployment
+secrets. Railway's Free plan has 0.5 GB RAM and sleeps while idle, which may be insufficient
+for Chromium runs. Use it only for a limited private demo; this app is not ready for
+untrusted public customers. See [the launch checklist](./docs/saas-launch.md).
 
 ## Configure
 

@@ -41,7 +41,7 @@ isolation and queue work above is complete.
 - `SUPABASE_DATABASE_URL` or `DATABASE_URL`: private PostgreSQL connection string; use a
   direct or session-mode Supabase connection for the advisory-locked migration runner
 - `SUPABASE_DB_SSL_ROOT_CERT`: Supabase database CA certificate path when using Supabase
-  in production
+  in production, or `SUPABASE_DB_SSL_ROOT_CERT_BASE64` containing its base64-encoded PEM
 - `APP_ENCRYPTION_KEY`: base64-encoded random 32-byte key, stored in a secrets manager
 - `NODE_ENV=production`: enables secure cookies and production response headers
 - `PORT`: application port

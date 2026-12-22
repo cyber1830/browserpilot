@@ -4,9 +4,18 @@ import { assertPublicHttpUrl } from "./public-url.js";
 
 export interface Target { role: "button" | "link" | "textbox" | "checkbox" | "combobox"; name: string }
 
+/** Common contract for future web, Android and iOS execution engines. */
+export interface ExecutionEngine {
+  goto(url: string): Promise<void>;
+  elements(): Promise<Target[]>;
+  fingerprint(): Promise<string>;
+  text(): Promise<string>;
+  close(): Promise<void>;
+}
+
 const ROLES: Target["role"][] = ["button", "link", "textbox", "checkbox", "combobox"];
 
-export class BrowserSession {
+export class BrowserSession implements ExecutionEngine {
   private constructor(private browser: Browser, readonly page: Page) {}
 
   static async launch(headless = true, publicNetworkOnly = false): Promise<BrowserSession> {

@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { BrowserSession } from "./browser.js";
 import { ActionCache, type CachedAction } from "./cache.js";
 import { OpenAIProvider, type ActionHistoryEntry, type LLMProvider } from "./llm.js";
+import { RunTrace } from "./trace.js";
 
 export interface GoalCompletionOptions {
   maxActions?: number;
@@ -11,6 +12,7 @@ export interface GoalCompletionOptions {
 
 export class Agent {
   stats = { steps: 0, modelCalls: 0, cacheHits: 0 };
+  readonly trace = new RunTrace();
   private pending: [string, CachedAction][] = [];
   private used: string[] = [];
 
@@ -102,6 +104,7 @@ export class Agent {
           throw e;
         }
         this.stats.cacheHits++;
+        this.trace.add({ type: "replay", instruction, detail: { key, target: hit.target } });
         this.used.push(key);
         return hit;
       }
@@ -110,6 +113,7 @@ export class Agent {
 
     const elements = await this.browser.elements();
     this.stats.modelCalls++;
+    this.trace.add({ type: "model", instruction, detail: { actionIndex, elements: elements.length } });
     const plan = await this.llm.planAction(instruction, elements, history);
     const target = elements[plan.index];
     if (!target) throw new Error(`LLM chose a missing element: ${plan.index}`);
@@ -119,6 +123,7 @@ export class Agent {
     }
     const action: CachedAction = { kind: plan.kind, target, value: plan.value, before, after: "" };
     await this.execute(action);
+    this.trace.add({ type: "action", instruction, detail: { kind: action.kind, target: action.target } });
     await this.browser.page.waitForTimeout(250);
     action.after = await this.browser.fingerprint();
     this.pending.push([key, action]);
@@ -193,6 +198,7 @@ export class Agent {
     this.stats.steps++;
     this.stats.modelCalls++;
     const v = await this.llm.judge(assertion, await this.browser.text());
+    this.trace.add({ type: "assertion", instruction: assertion, detail: v });
     await this.settle(v.passed, `${assertion} (${v.reason})`);
   }
 

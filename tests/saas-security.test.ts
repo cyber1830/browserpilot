@@ -24,6 +24,12 @@ describe("SaaS security primitives", () => {
       SUPABASE_DATABASE_URL: "postgresql://supabase",
       NODE_ENV: "production",
     })).toThrow(/SUPABASE_DB_SSL_ROOT_CERT/);
+    const certificate = "-----BEGIN CERTIFICATE-----\nZHVtbXk=\n-----END CERTIFICATE-----\n";
+    expect(databaseSsl({
+      SUPABASE_DATABASE_URL: "postgresql://supabase",
+      NODE_ENV: "production",
+      SUPABASE_DB_SSL_ROOT_CERT_BASE64: Buffer.from(certificate).toString("base64"),
+    })).toEqual({ ca: certificate, rejectUnauthorized: true });
     expect(databaseConnectionString({ DATABASE_URL: "postgresql://local" }))
       .toBe("postgresql://local");
     expect(databaseSsl({ DATABASE_URL: "postgresql://local" })).toBeUndefined();

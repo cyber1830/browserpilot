@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.git
+.mini-e2e
+node_modules
+dist
+apps/web/dist
+coverage
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
