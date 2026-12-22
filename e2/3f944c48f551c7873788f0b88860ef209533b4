@@ -1,0 +1,159 @@
+.dockerignore
+  s_a5d8a61c8bae1b::t_14a21da4c645e2 1-12
+.env.example
+  s_a5d8a61c8bae1b::t_14a21da4c645e2 7
+Dockerfile
+  s_a5d8a61c8bae1b::t_db7e741dbc3b0a 1
+  s_a5d8a61c8bae1b::t_14a21da4c645e2 2-4,9-17
+  s_a5d8a61c8bae1b::t_97648a39e4db82 5-8
+README.md
+  s_88901348c86853::t_21634e46af48f4 23-24
+  s_a5d8a61c8bae1b::t_8cfa100aa761cf 77-80,84-111
+docs/saas-launch.md
+  s_a5d8a61c8bae1b::t_14a21da4c645e2 44
+src/agent.ts
+  s_88901348c86853::t_21634e46af48f4 5,15,107,116,126,201
+src/browser.ts
+  s_88901348c86853::t_21634e46af48f4 7-15,18
+src/database-config.ts
+  s_a5d8a61c8bae1b::t_14a21da4c645e2 15-28,37-39
+src/trace.ts
+  s_88901348c86853::t_21634e46af48f4 1-28
+tests/saas-security.test.ts
+  s_a5d8a61c8bae1b::t_14a21da4c645e2 27-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "e23f944c48f551c7873788f0b88860ef209533b4",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:916e34f08167804f28c0ed6011d0756d9771479204aa9fc7af11340bc5dcc5b3",
+      "total_additions": 46,
+      "total_deletions": 1,
+      "accepted_lines": 46,
+      "overriden_lines": 0
+    },
+    "s_a5d8a61c8bae1b": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "769a9c22-3361-476f-8382-5d256d5a47fd",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "total_additions": 92,
+      "total_deletions": 10,
+      "accepted_lines": 86,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:916e34f08167804f28c0ed6011d0756d9771479204aa9fc7af11340bc5dcc5b3",
+      "stats": {
+        "total_additions": 46,
+        "total_deletions": 1,
+        "accepted_lines": 46,
+        "overriden_lines": 0,
+        "files": {
+          "README.md": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          },
+          "src/agent.ts": {
+            "total_additions": 6,
+            "total_deletions": 0,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          },
+          "src/browser.ts": {
+            "total_additions": 10,
+            "total_deletions": 1,
+            "accepted_lines": 10,
+            "overriden_lines": 0
+          },
+          "src/trace.ts": {
+            "total_additions": 28,
+            "total_deletions": 0,
+            "accepted_lines": 28,
+            "overriden_lines": 0
+          }
+        }
+      }
+    },
+    "s_a5d8a61c8bae1b": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "769a9c22-3361-476f-8382-5d256d5a47fd",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "stats": {
+        "total_additions": 92,
+        "total_deletions": 10,
+        "accepted_lines": 86,
+        "overriden_lines": 0,
+        "files": {
+          ".dockerignore": {
+            "total_additions": 12,
+            "total_deletions": 0,
+            "accepted_lines": 12,
+            "overriden_lines": 0
+          },
+          ".env.example": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "Dockerfile": {
+            "total_additions": 22,
+            "total_deletions": 5,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "README.md": {
+            "total_additions": 33,
+            "total_deletions": 3,
+            "accepted_lines": 32,
+            "overriden_lines": 0
+          },
+          "docs/saas-launch.md": {
+            "total_additions": 1,
+            "total_deletions": 1,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "src/database-config.ts": {
+            "total_additions": 17,
+            "total_deletions": 1,
+            "accepted_lines": 17,
+            "overriden_lines": 0
+          },
+          "tests/saas-security.test.ts": {
+            "total_additions": 6,
+            "total_deletions": 0,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"e23f944c48f551c7873788f0b88860ef209533b4","tree":"811a67f9a5a0f747d6503674bc879840b6bf82d8","files":{".dockerignore":"39cb2b2cdb1bcbfcf785f42be43ab4be054aae3e",".env.example":"3a04cbbf2dee5d2e21244a79b51bce52132cd665","Dockerfile":"2ccb9fbb9464681520f60b2f85ce6a1867a38b54","README.md":"7eec22e2dda04a2bf05633e1b451e0940d4349d0","docs/saas-launch.md":"1df62519b68b68521e136290576af8dbe4ee5198","src/agent.ts":"fc5ce1092dbd3ebcba5e2cad43c852130c89b19f","src/browser.ts":"00da33af2b80d59ee12036238e49837de98306d1","src/database-config.ts":"d832e5417801747de69d7baac43a5a887b09a0e0","src/trace.ts":"ab0b86f27adb458d467ad23ffb9615d81ce7c2ca","tests/saas-security.test.ts":"007360d3d5ed5813ed76bfa9665f418219412eeb"},"digest":"b54bc4c1fb3b8d94ab6dc72969a8c404d5c9b9a3ff4469ed37e6aa00033892bf"}
+}
