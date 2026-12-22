@@ -15,6 +15,7 @@ import { decryptSecret, encryptSecret, validateEncryptionKey } from "./secret-st
 import { getProviderConfig, ProviderSchema, type ProviderId } from "./providers.js";
 import { runMigrations } from "./migrations.js";
 import { databaseConnectionString, databaseSsl } from "./database-config.js";
+import { MultiAgentCoordinator } from "./multi-agent.js";
 
 const logger = pino();
 const connectionString = databaseConnectionString();
@@ -92,6 +93,12 @@ const runRateLimit = rateLimit({
 });
 
 const previewFrames = new Map<string, Buffer>();
+const runStreams = new Map<string, Set<Response>>();
+function publishRunEvent(runId: string, event: unknown): void {
+  const clients = runStreams.get(runId);
+  if (!clients) return;
+  for (const client of clients) client.write(`data: ${JSON.stringify(event)}\n\n`);
+}
 const activeRunIds = new Set<string>();
 const SESSION_DAYS = 7;
 const PASSWORD_MIN_LENGTH = 12;
@@ -366,16 +373,16 @@ async function executeBrowserRun(input: {
     await saveFrame(input.id, agent);
     if (input.completeGoal) {
       const currentAgent = agent;
-      await currentAgent.complete(input.instruction, {
-        maxActions: 8,
-        expectedText: input.expectedText,
-        onAction: async () => saveFrame(input.id, currentAgent),
-      });
+      const coordinator = new MultiAgentCoordinator(input.instruction, input.id, input.url);
+      coordinator.on("event", (event) => { publishRunEvent(input.id, event); void saveFrame(input.id, currentAgent); });
+      await coordinator.runBrowserGoal(currentAgent, { maxActions: 8, expectedText: input.expectedText });
     } else {
-      await agent.act(input.instruction);
+      const coordinator = new MultiAgentCoordinator(input.instruction, input.id, input.url);
+      coordinator.on("event", (event) => { publishRunEvent(input.id, event); void saveFrame(input.id, agent!); });
+      await coordinator.runBrowserStep(agent, { act: input.instruction });
       await saveFrame(input.id, agent);
       if (input.expectedText) {
-        await agent.expectText(input.expectedText);
+        await coordinator.runBrowserStep(agent, { expectText: input.expectedText });
         await saveFrame(input.id, agent);
       }
     }
@@ -509,6 +516,21 @@ app.get("/api/runs/:id/preview", async (req, res) => {
   res.setHeader("Content-Type", "image/jpeg");
   res.setHeader("Cache-Control", "no-store");
   res.send(frame);
+});
+
+app.get("/api/runs/:id/events", async (req, res) => {
+  const userId = await authenticatedUser(req, res);
+  if (!userId) return;
+  const owned = await pool.query("SELECT 1 FROM browser_runs WHERE id = $1 AND user_id = $2", [req.params.id, userId]);
+  if (!owned.rowCount) { res.status(404).end(); return; }
+  res.setHeader("Content-Type", "text/event-stream");
+  res.setHeader("Cache-Control", "no-cache");
+  res.setHeader("Connection", "keep-alive");
+  res.write(`event: ready\ndata: ${JSON.stringify({ runId: req.params.id })}\n\n`);
+  const clients = runStreams.get(req.params.id) ?? new Set<Response>();
+  clients.add(res); runStreams.set(req.params.id, clients);
+  const cleanup = () => { clients.delete(res); if (!clients.size) runStreams.delete(req.params.id); };
+  req.on("close", cleanup);
 });
 
 if (isProduction) {

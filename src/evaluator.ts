@@ -10,6 +10,7 @@ export const ScenarioSchema = z.object({
     z.object({ complete: z.string() }).strict(),
     z.object({ assert: z.string() }).strict(),
     z.object({ expectText: z.string() }).strict(),
+    z.object({ extract: z.string() }).strict(),
   ])).min(1),
 });
 

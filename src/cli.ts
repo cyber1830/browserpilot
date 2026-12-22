@@ -11,6 +11,7 @@ import { OpenAIProvider } from "./llm.js";
 import { RunDatabase } from "./database.js";
 import { loadScenario, summarize, type BenchmarkResult } from "./evaluator.js";
 import { writeFile, mkdir } from "node:fs/promises";
+import { MultiAgentCoordinator } from "./multi-agent.js";
 
 const logger = pino();
 
@@ -31,6 +32,7 @@ async function executeScenario(file: string, headed: boolean): Promise<Benchmark
   const db = new RunDatabase();
   const runId = db.start(s.name || file);
   const agent = new Agent(await BrowserSession.launch(!headed), llm, cache, vars);
+  const coordinator = new MultiAgentCoordinator(s.name || file, String(runId), url);
   const start = Date.now();
   let passed = true;
   let failedStep: string | undefined;
@@ -43,10 +45,11 @@ async function executeScenario(file: string, headed: boolean): Promise<Benchmark
       const stepStart = Date.now();
       const label = Object.entries(step)[0].join(": ");
       try {
-        if ("act" in step) await agent.act(step.act);
-        else if ("complete" in step) await agent.complete(step.complete);
-        else if ("assert" in step) await agent.assert(step.assert);
-        else await agent.expectText(step.expectText);
+        if ("act" in step) await coordinator.runBrowserStep(agent, { act: step.act });
+        else if ("complete" in step) await coordinator.runBrowserGoal(agent, { maxActions: 8 });
+        else if ("assert" in step) await coordinator.runBrowserStep(agent, { assert: step.assert });
+        else if ("extract" in step) await coordinator.runBrowserStep(agent, { extract: step.extract });
+        else await coordinator.runBrowserStep(agent, { expectText: step.expectText });
         passedSteps++;
         console.log(`[PASS] ${label}`);
         db.addStep(runId, {

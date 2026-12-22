@@ -22,6 +22,7 @@ exposing it to customers.
 - JSON action cache
 - Machine-readable per-run traces (`RunTrace`) for debugging and CI artifacts
 - Pluggable `ExecutionEngine` contract, ready for web, Android, and iOS engines
+- Context-aware multi-agent coordinator with planner, executor, verifier and recovery roles
 - Scenario reports and failure screenshots
 - Repeat runs and benchmark summaries
 - Hosted dashboard with account login and provider/model selection
@@ -139,6 +140,9 @@ FRONTEND_ORIGIN=https://your-project.vercel.app
 
 Keep PostgreSQL, `APP_ENCRYPTION_KEY`, and provider keys on Railway/server-side only. Never put
 them in Vercel `VITE_*` variables. Configure Railway CORS to allow the Vercel domain.
+
+For a free-demo alternative, use Cloudflare Pages for the dashboard and Render for the
+Playwright API. Follow the complete [Cloudflare + Render deployment guide](docs/cloudflare-render-deploy.md).
 
 ## Configure
 
