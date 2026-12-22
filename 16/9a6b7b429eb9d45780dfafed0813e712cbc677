@@ -1,0 +1,69 @@
+README.md
+  s_88901348c86853::t_4daeb587f32c1e 10,91,113-133,140-141
+  s_88901348c86853::t_96e421c346e3d4 134-139
+apps/web/src/App.tsx
+  s_88901348c86853::t_96e421c346e3d4 18-19,21
+src/server.ts
+  s_88901348c86853::t_c82a626c69a26f 39-46
+  s_88901348c86853::t_5e852891362541 53,57-59
+  s_88901348c86853::t_96e421c346e3d4 60,86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "169a6b7b429eb9d45780dfafed0813e712cbc677",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:2d7f719d81ed1fc8925d2f3b919a0f80d21bd978dbf3e29bced97de31fecf06d",
+      "total_additions": 49,
+      "total_deletions": 5,
+      "accepted_lines": 48,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:2d7f719d81ed1fc8925d2f3b919a0f80d21bd978dbf3e29bced97de31fecf06d",
+      "stats": {
+        "total_additions": 49,
+        "total_deletions": 5,
+        "accepted_lines": 48,
+        "overriden_lines": 0,
+        "files": {
+          "README.md": {
+            "total_additions": 32,
+            "total_deletions": 2,
+            "accepted_lines": 31,
+            "overriden_lines": 0
+          },
+          "apps/web/src/App.tsx": {
+            "total_additions": 3,
+            "total_deletions": 2,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "src/server.ts": {
+            "total_additions": 14,
+            "total_deletions": 1,
+            "accepted_lines": 14,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"169a6b7b429eb9d45780dfafed0813e712cbc677","tree":"e5a86018923bba390538ce3454daee20712db987","files":{"README.md":"869f329fa59df2c873a14fe38e2f11da6dfa8247","apps/web/src/App.tsx":"b1ed39551eb1bbc0961fc8b17cbc0a02b2747e81","src/server.ts":"19385526eb7de726577361ffcbe70e61a461ec97"},"digest":"48ebb8861b65f2a932d895dbd9ec35c02cc25716aaed495757c890381c541a77"}
+}
