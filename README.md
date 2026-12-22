@@ -7,7 +7,7 @@ cache without calling the model again.
 The repository also includes an early hosted-SaaS foundation: account sessions, encrypted
 BYOK credentials for Groq, OpenAI, and OpenRouter, dynamic model discovery, and a private
 remote browser preview. SaaS deployment
-is not yet production-ready; review [the launch checklist](./docs/saas-launch.md) before
+is not yet production-ready; review the [SaaS launch checklist](docs/saas-launch.md) before
 exposing it to customers.
 
 ## Features
@@ -88,7 +88,7 @@ container service rather than a serverless function. Railway can deploy the incl
 `Dockerfile` directly from the `main` branch on GitHub:
 
 1. Create a Railway project and choose **Deploy from GitHub repo**.
-2. Select `cyber1830/browserpilot`. Railway builds the Dockerfile and runs `npm start`.
+2. Select this repository. Railway builds the Dockerfile and runs `npm start`.
 3. Add these Railway variables:
 
    - `SUPABASE_DATABASE_URL`: Supabase **Session pooler** URI (port `5432`).
@@ -109,6 +109,36 @@ Paste that output into the Railway variable; never commit the certificate or dep
 secrets. Railway's Free plan has 0.5 GB RAM and sleeps while idle, which may be insufficient
 for Chromium runs. Use it only for a limited private demo; this app is not ready for
 untrusted public customers. See [the launch checklist](./docs/saas-launch.md).
+
+## Deploy the dashboard to Vercel
+
+Vercel is suitable for the React dashboard, but not for the full application: the API is a
+persistent Express server and launches Playwright Chromium. Deploy the API and browser worker
+to Railway, then deploy only `apps/web` to Vercel.
+
+In Vercel, import the repository and set:
+
+```text
+Root Directory: apps/web
+Framework Preset: Vite
+Build Command: npm run build
+Output Directory: dist
+```
+
+Add this Vercel environment variable:
+
+```text
+VITE_API_URL=https://your-railway-api-domain.up.railway.app
+```
+
+On Railway, add this variable after deploying the Vercel site:
+
+```text
+FRONTEND_ORIGIN=https://your-project.vercel.app
+```
+
+Keep PostgreSQL, `APP_ENCRYPTION_KEY`, and provider keys on Railway/server-side only. Never put
+them in Vercel `VITE_*` variables. Configure Railway CORS to allow the Vercel domain.
 
 ## Configure
 

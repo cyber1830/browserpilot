@@ -36,15 +36,27 @@ app.use(helmet({
 app.use(express.json({ limit: "32kb" }));
 
 app.use("/api", (req, res, next) => {
+  const requestOrigin = req.get("origin");
+  if (requestOrigin && configuredOrigins.has(requestOrigin)) {
+    res.setHeader("Access-Control-Allow-Origin", requestOrigin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
+    if (req.method === "OPTIONS") { res.sendStatus(204); return; }
+  }
   if (["POST", "PUT", "PATCH", "DELETE"].includes(req.method)) {
     const origin = req.get("origin");
     if (origin) {
       try {
         const originUrl = new URL(origin);
         const isLocalDevelopmentOrigin = !isProduction && developmentOrigins.has(originUrl.origin);
-        if (originUrl.host !== req.get("host") && !isLocalDevelopmentOrigin) {
+        if (originUrl.host !== req.get("host") && !isLocalDevelopmentOrigin && !configuredOrigins.has(originUrl.origin)) {
           res.status(403).json({ error: "Cross-origin request rejected" });
           return;
+        }
+        if (configuredOrigins.has(originUrl.origin)) {
+          res.setHeader("Access-Control-Allow-Origin", originUrl.origin);
+          res.setHeader("Access-Control-Allow-Credentials", "true");
         }
       } catch {
         res.status(403).json({ error: "Invalid request origin" });
@@ -71,6 +83,7 @@ const developmentOrigins = new Set([
   "http://localhost:5173",
   "http://127.0.0.1:5173",
 ]);
+const configuredOrigins = new Set((process.env.FRONTEND_ORIGIN || "").split(",").map((v) => v.trim()).filter(Boolean));
 const runRateLimit = rateLimit({
   windowMs: 60 * 1000,
   limit: 10,
