@@ -1,0 +1,11 @@
+{
+  "name": "Login benchmark",
+  "url": "../../examples/login.html",
+  "vars": {
+    "email": "DEMO_EMAIL",
+    "password": "DEMO_PASSWORD"
+  },
+  "steps": [
+    { "complete": "Sign in with {{email}} and {{password}} until Dashboard is visible" }
+  ]
+}

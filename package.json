@@ -1,0 +1,55 @@
+{
+  "name": "browserpilot",
+  "version": "1.0.0",
+  "description": "An AI-powered end-to-end browser testing agent with verified replay.",
+  "scripts": {
+    "build": "tsc && vite --config apps/web/vite.config.ts build",
+    "test": "vitest run",
+    "e2e": "tsx src/cli.ts run examples/login.json",
+    "benchmark": "tsx src/cli.ts benchmark",
+    "doctor": "tsx src/cli.ts doctor",
+    "init": "tsx src/cli.ts init",
+    "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch src/server.ts",
+    "dev:web": "vite --config apps/web/vite.config.ts --host 127.0.0.1",
+    "start": "node dist/server.js",
+    "db:migrate": "tsx src/migrate.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "better-sqlite3": "^13.2.0",
+    "commander": "^15.1.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "playwright": "^1.63.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "bin": {
+    "browserpilot": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

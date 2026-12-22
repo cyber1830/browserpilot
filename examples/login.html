@@ -1,0 +1,12 @@
+<!doctype html><title>Demo login</title>
+<main id="app">
+  <label>Email <input id="email" type="email"></label>
+  <label>Password <input id="password" type="password"></label>
+  <button onclick="login()">Log in</button>
+</main>
+<script>
+function login() {
+  const ok = document.getElementById("email").value && document.getElementById("password").value === "demo123";
+  document.getElementById("app").innerHTML = ok ? "<h1>Dashboard</h1><a href='#'>Log out</a>" : "<p>Login failed</p>";
+}
+</script>

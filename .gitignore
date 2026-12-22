@@ -1,0 +1,10 @@
+node_modules
+dist
+apps/web/dist
+.mini-e2e
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
