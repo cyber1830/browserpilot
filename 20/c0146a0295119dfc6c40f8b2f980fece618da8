@@ -1,0 +1,69 @@
+README.md
+  s_88901348c86853::t_7748aa80dfad7b 147-149
+wrangler.jsonc
+  s_88901348c86853::t_7748aa80dfad7b 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "20c0146a0295119dfc6c40f8b2f980fece618da8",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:510c1b9989456fe8eca12c56c0e9ccda4463b06c48417b8484475f46b75d15d0",
+      "total_additions": 10,
+      "total_deletions": 0,
+      "accepted_lines": 10,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_c4524a1cdd6281": {
+      "author": "cyber1830 <sahilsoni1418@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:510c1b9989456fe8eca12c56c0e9ccda4463b06c48417b8484475f46b75d15d0",
+      "stats": {
+        "total_additions": 10,
+        "total_deletions": 0,
+        "accepted_lines": 10,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "README.md": {
+            "total_additions": 3,
+            "total_deletions": 0,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          },
+          "wrangler.jsonc": {
+            "total_additions": 7,
+            "total_deletions": 0,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"20c0146a0295119dfc6c40f8b2f980fece618da8","tree":"5f6b2f9dfb2b2122206a2909f5000a7f164e4bf5","files":{"README.md":"7d46421327fd58934353bb599276d3ee1fe27e70","wrangler.jsonc":"8b3f6fb927312dfb18cb2fa9fa8e49e1d1027f64"},"digest":"c6a634858192c1babb7ca035ccdd2c7e07526af657b58c54cc1f4407a0b8d5e7"}
+}
