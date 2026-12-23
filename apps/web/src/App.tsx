@@ -14,8 +14,9 @@ type Run = {
   completedAt?: string;
 };
 
+const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const apiBase = (import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "");
   const response = await fetch(`${apiBase}${path}`, {
     ...init,
     credentials: apiBase ? "include" : "same-origin",
@@ -297,7 +298,7 @@ export default function App() {
             <div className="browser-window">
               <div className="browser-chrome"><div className="traffic-lights"><i /><i /><i /></div><div className="address-bar"><Icon name="globe" /><span>{selectedRun?.targetUrl || "Waiting for a run to start"}</span><span className="lock">⌑</span></div><span className="browser-menu">•••</span></div>
               <div className={`browser-viewport ${selectedRun ? "" : "empty"}`}>
-                {selectedRunId && <img key={frameVersion} src={`/api/runs/${selectedRunId}/preview?v=${frameVersion}`} alt="Live browser session preview" />}
+                {selectedRunId && <img key={frameVersion} src={`${apiBase}/api/runs/${selectedRunId}/preview?v=${frameVersion}`} alt="Live browser session preview" />}
                 {!selectedRun && <div className="preview-placeholder"><div className="preview-art"><div className="art-window"><div /><div /><div /><span className="art-cursor">↖</span></div><span className="orbit orbit-a" /><span className="orbit orbit-b" /></div><h3>Your test, happening live</h3><p>Start a run to watch the browser navigate, interact, and verify your page.</p><span className="preview-tip"><span>✦</span> Browser frames update as actions run</span></div>}
                 {selectedRun && ["queued", "running"].includes(selectedRun.status) && <div className="live-indicator"><i /> LIVE</div>}
               </div>
