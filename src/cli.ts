@@ -12,6 +12,7 @@ import { RunDatabase } from "./database.js";
 import { loadScenario, summarize, type BenchmarkResult } from "./evaluator.js";
 import { writeFile, mkdir } from "node:fs/promises";
 import { MultiAgentCoordinator } from "./multi-agent.js";
+import { writeHtmlReport } from "./html-report.js";
 
 const logger = pino();
 
@@ -150,6 +151,13 @@ program.command("report").option("--limit <count>", "number of runs", "20").acti
   const rows = db.list(Number(opts.limit));
   db.close();
   console.log(JSON.stringify(rows, null, 2));
+});
+
+program.command("report:html").option("--limit <count>", "number of runs", "50").action(async (opts) => {
+  const db = new RunDatabase();
+  const file = await writeHtmlReport(db.list(Number(opts.limit)));
+  db.close();
+  console.log(`HTML report written to ${file}`);
 });
 
 program.command("doctor").action(async () => {

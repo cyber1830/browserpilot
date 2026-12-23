@@ -21,6 +21,7 @@ exposing it to customers.
 - SQLite run and step history
 - JSON action cache
 - Machine-readable per-run traces (`RunTrace`) for debugging and CI artifacts
+- Standalone HTML test reports with model, cost and cache metrics
 - Pluggable `ExecutionEngine` contract, ready for web, Android, and iOS engines
 - Context-aware multi-agent coordinator with planner, executor, verifier and recovery roles
 - Scenario reports and failure screenshots

@@ -1,5 +1,5 @@
 {
-  "name": "browserpilot",
+  "name": "browserpilot-ai-e2e",
   "version": "1.0.0",
   "description": "An AI-powered end-to-end browser testing agent with verified replay.",
   "scripts": {
@@ -54,8 +54,14 @@
     }
   },
   "types": "./dist/sdk.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
-  "publishConfig": { "access": "public" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "browserpilot": "dist/cli.js"
   },

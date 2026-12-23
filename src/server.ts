@@ -487,6 +487,20 @@ app.get("/api/runs", async (req, res) => {
   res.json({ runs: result.rows });
 });
 
+app.get("/api/reports/html", async (req, res) => {
+  const userId = await authenticatedUser(req, res);
+  if (!userId) return;
+  const result = await pool.query(`
+    SELECT instruction AS goal,status,model_calls AS "modelCalls",cache_hits AS "cacheHits",
+           total_tokens AS "totalTokens",duration_ms AS "durationMs",completed_at AS "completedAt"
+    FROM browser_runs WHERE user_id = $1 ORDER BY created_at DESC LIMIT 50
+  `, [userId]);
+  const esc = (value: unknown) => String(value ?? "").replace(/[&<>\"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+  const rows = result.rows.map((run) => `<tr><td>${esc(run.goal)}</td><td class="${esc(run.status)}">${esc(run.status)}</td><td>${run.modelCalls}</td><td>${run.cacheHits}</td><td>${run.totalTokens}</td><td>${run.durationMs} ms</td><td>${esc(run.completedAt)}</td></tr>`).join("");
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.send(`<!doctype html><meta charset="utf-8"><title>BrowserPilot Report</title><style>body{font:14px system-ui;margin:32px;background:#0b1020;color:#e5e7eb}h1{color:#a78bfa}table{border-collapse:collapse;width:100%;background:#111827}th,td{padding:12px;border-bottom:1px solid #293244;text-align:left}th{color:#93c5fd}.passed{color:#34d399}.failed{color:#fb7185}</style><h1>BrowserPilot Test Report</h1><p>${result.rows.length} recent runs</p><table><thead><tr><th>Goal</th><th>Status</th><th>Model calls</th><th>Cache hits</th><th>Tokens</th><th>Duration</th><th>Completed</th></tr></thead><tbody>${rows}</tbody></table>`);
+});
+
 app.get("/api/runs/:id", async (req, res) => {
   const userId = await authenticatedUser(req, res);
   if (!userId) return;

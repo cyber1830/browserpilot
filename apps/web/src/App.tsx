@@ -307,7 +307,7 @@ export default function App() {
           </section>
         </div>
         <section className="panel history-panel">
-          <div className="history-heading"><div className="icon-tile subtle"><Icon name="history" /></div><div><h2>Recent runs</h2><p>Your latest browser sessions</p></div><button className="quiet-button" onClick={() => void loadRuns()}>Refresh ↻</button></div>
+          <div className="history-heading"><div className="icon-tile subtle"><Icon name="history" /></div><div><h2>Recent runs</h2><p>Your latest browser sessions</p></div><div><button className="quiet-button" onClick={() => void loadRuns()}>Refresh ↻</button> <a className="quiet-button" href={`${apiBase}/api/reports/html`} target="_blank" rel="noreferrer">View report ↗</a></div></div>
           {runs.length ? <div className="run-list">{runs.map((run) => <button key={run.id} className={`run-row ${run.id === selectedRunId ? "selected" : ""}`} onClick={() => setSelectedRunId(run.id)}><span className={`run-icon ${run.status}`}><Icon name="play" /></span><span className="run-meta"><strong>{run.instruction}</strong><small>{run.targetUrl} · {new Date(run.createdAt).toLocaleString()}</small></span><span className={`run-state compact ${run.status}`}><i />{run.status}</span><span className="row-chevron">›</span></button>)}</div> : <div className="empty-history">Your completed browser runs will appear here.</div>}
         </section>
         <footer className="app-footer"><span>BrowserPilot <b>·</b> AI-powered browser testing</span><span>Keys encrypted at rest <b>·</b> Your runs stay private</span></footer>
