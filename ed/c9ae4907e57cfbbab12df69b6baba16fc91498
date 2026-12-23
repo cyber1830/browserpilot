@@ -1,0 +1,93 @@
+README.md
+  s_88901348c86853::t_68b0f9ec468aeb 24
+apps/web/src/App.tsx
+  s_88901348c86853::t_60487aee546af6 310
+src/cli.ts
+  s_88901348c86853::t_68b0f9ec468aeb 15,156-160
+src/html-report.ts
+  s_88901348c86853::t_68b0f9ec468aeb 1-13
+src/server.ts
+  s_88901348c86853::t_60487aee546af6 490-503
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "edc9ae4907e57cfbbab12df69b6baba16fc91498",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:fa9f9b751b8173fa3ad80dcf78951d12c7b40de6c5bd94aac987cc56a6c02c7b",
+      "total_additions": 37,
+      "total_deletions": 1,
+      "accepted_lines": 35,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_c4524a1cdd6281": {
+      "author": "cyber1830 <sahilsoni1418@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:fa9f9b751b8173fa3ad80dcf78951d12c7b40de6c5bd94aac987cc56a6c02c7b",
+      "stats": {
+        "total_additions": 37,
+        "total_deletions": 1,
+        "accepted_lines": 35,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "README.md": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "apps/web/src/App.tsx": {
+            "total_additions": 1,
+            "total_deletions": 1,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "src/cli.ts": {
+            "total_additions": 8,
+            "total_deletions": 0,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          },
+          "src/html-report.ts": {
+            "total_additions": 13,
+            "total_deletions": 0,
+            "accepted_lines": 13,
+            "overriden_lines": 0
+          },
+          "src/server.ts": {
+            "total_additions": 14,
+            "total_deletions": 0,
+            "accepted_lines": 14,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"edc9ae4907e57cfbbab12df69b6baba16fc91498","tree":"134071d25125c0fe808d867fa1c81beadad09ace","files":{"README.md":"68f187f21104f97174bfb0412f624fc3c97f0abc","apps/web/src/App.tsx":"cae2878201c48eff0a032bce48515995e5c88cbf","src/cli.ts":"fa002958fd94745088805a0a533a848f15a58a95","src/html-report.ts":"f16b762e1a9ba8dd204f6ad12fc4d15fea3f95fb","src/server.ts":"3e4ba6c7cace9e5a94700cb4e29921fc1384c28e"},"digest":"891aaf50f8d0bddad58736d8766331ee4c536d45858ff22186e00b1413dfecc2"}
+}
