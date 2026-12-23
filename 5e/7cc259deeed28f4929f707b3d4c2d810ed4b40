@@ -1,0 +1,62 @@
+apps/web/src/App.tsx
+  s_88901348c86853::t_d32ac54c734492 133-144
+  s_88901348c86853::t_928b474e485ee8 238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "5e7cc259deeed28f4929f707b3d4c2d810ed4b40",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:776057ab36ead59c227cb74f0c510d2345187e8aa4bd1a63a87ca204a748e7a0",
+      "total_additions": 13,
+      "total_deletions": 2,
+      "accepted_lines": 13,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_c4524a1cdd6281": {
+      "author": "cyber1830 <sahilsoni1418@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:776057ab36ead59c227cb74f0c510d2345187e8aa4bd1a63a87ca204a748e7a0",
+      "stats": {
+        "total_additions": 13,
+        "total_deletions": 2,
+        "accepted_lines": 13,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "apps/web/src/App.tsx": {
+            "total_additions": 13,
+            "total_deletions": 2,
+            "accepted_lines": 13,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"5e7cc259deeed28f4929f707b3d4c2d810ed4b40","tree":"f72462ca71d5f88e7d5312887cfeddd4df57bc5a","files":{"apps/web/src/App.tsx":"9f86bfeaf48796f2e1a70e3e69327355882d7c7f"},"digest":"65ecd213eccca60aef4f579ca88d4b1a26d9d82ff5dca5cf91d697f864ec76cc"}
+}
