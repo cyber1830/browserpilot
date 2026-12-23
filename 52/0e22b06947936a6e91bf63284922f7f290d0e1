@@ -1,0 +1,69 @@
+apps/web/index.html
+  s_88901348c86853::t_88320484bd61ad 8
+apps/web/public/favicon.svg
+  s_88901348c86853::t_88320484bd61ad 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "520e22b06947936a6e91bf63284922f7f290d0e1",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:7a4f8081ba96d4a07a29395b5ecaf79c93a9307bc76f1492793f6b048e8de6ed",
+      "total_additions": 7,
+      "total_deletions": 0,
+      "accepted_lines": 7,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_c4524a1cdd6281": {
+      "author": "cyber1830 <sahilsoni1418@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:7a4f8081ba96d4a07a29395b5ecaf79c93a9307bc76f1492793f6b048e8de6ed",
+      "stats": {
+        "total_additions": 7,
+        "total_deletions": 0,
+        "accepted_lines": 7,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "apps/web/index.html": {
+            "total_additions": 1,
+            "total_deletions": 0,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          },
+          "apps/web/public/favicon.svg": {
+            "total_additions": 6,
+            "total_deletions": 0,
+            "accepted_lines": 6,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"520e22b06947936a6e91bf63284922f7f290d0e1","tree":"2f0284d407df7f7b3e498453e42cf7f5e58e4b17","files":{"apps/web/index.html":"77c36fce30da04e7ab8749c9f101640efa62bdcf","apps/web/public/favicon.svg":"e43767428d3cb2086cca5dfb1dbec5b5a5b99e2d"},"digest":"968fe95493008784c26d14e4f546a2e6174b1115d5468b55f237ab1198e6ea78"}
+}
