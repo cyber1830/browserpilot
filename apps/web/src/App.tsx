@@ -130,8 +130,18 @@ export default function App() {
         method: "POST",
         body: JSON.stringify({ email, password }),
       });
-      setUser(result.user);
-      setNotice(authMode === "register" ? "Account created. Connect an LLM provider to get started." : "");
+      if (authMode === "register") {
+        // Registration creates a server session for API consistency, but the UI
+        // requires an explicit sign-in before entering the workspace.
+        await request("/api/auth/logout", { method: "POST" });
+        setAuthMode("login");
+        setEmail("");
+        setPassword("");
+        setNotice("Account created successfully. Sign in to continue.");
+      } else {
+        setUser(result.user);
+        setNotice("");
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not sign in");
     } finally {
@@ -225,6 +235,7 @@ export default function App() {
             <label>Email address<input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" /></label>
             <label>Password<input type="password" autoComplete={authMode === "login" ? "current-password" : "new-password"} required minLength={authMode === "register" ? 12 : 1} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={authMode === "register" ? "At least 12 characters" : "Your password"} /></label>
             {error && <div className="alert error">{error}</div>}
+            {notice && <div className="alert success">{notice}</div>}
             <button className="primary full" disabled={busy}>{busy ? "Please wait…" : authMode === "login" ? "Sign in" : "Create account"}<span>→</span></button>
           </form>
           <p className="auth-switch">{authMode === "login" ? "New to BrowserPilot?" : "Already have an account?"} <button className="text-button" onClick={() => { setError(""); setAuthMode(authMode === "login" ? "register" : "login"); }}>{authMode === "login" ? "Create an account" : "Sign in"}</button></p>
