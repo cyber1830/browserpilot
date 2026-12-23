@@ -1,0 +1,61 @@
+apps/web/src/App.tsx
+  s_88901348c86853::t_01aff66a3fd08e 17-18,301
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.20.0",
+  "base_commit_sha": "ec45c09bed7546a67eba2750c132f52877381d9d",
+  "branch": "main",
+  "prompts": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:374aa573cdaa5d15bb292f58093f285ab2371d67d72472d8a9fa6e0b78bf0699",
+      "total_additions": 3,
+      "total_deletions": 2,
+      "accepted_lines": 3,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_c4524a1cdd6281": {
+      "author": "cyber1830 <sahilsoni1418@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_88901348c86853": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29e81-802a-76a1-b55d-ccec1d195261",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "cyber1830 <sahilsoni1418@gmail.com>",
+      "messages_url": "cas:374aa573cdaa5d15bb292f58093f285ab2371d67d72472d8a9fa6e0b78bf0699",
+      "stats": {
+        "total_additions": 3,
+        "total_deletions": 2,
+        "accepted_lines": 3,
+        "overriden_lines": 0,
+        "files": {
+          ".env.example": {
+            "total_additions": 0,
+            "total_deletions": 0,
+            "accepted_lines": 0,
+            "overriden_lines": 0
+          },
+          "apps/web/src/App.tsx": {
+            "total_additions": 3,
+            "total_deletions": 2,
+            "accepted_lines": 3,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"ec45c09bed7546a67eba2750c132f52877381d9d","tree":"e923081a27217faa9b6157e8444ffe0167e565f3","files":{"apps/web/src/App.tsx":"147af6feb8632c1fc45ed662ff7418067e76e3a4"},"digest":"d640707d2523ebf47a8b45dadf1fceddbd34ebd606ccb0929f6567caa33cab5d"}
+}
