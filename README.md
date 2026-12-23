@@ -216,6 +216,36 @@ as `{{password}}`, never resolved secret values.
 
 ## Public API
 
+### SDK
+
+Embed a complete multi-agent browser run in a TypeScript test or CI job:
+
+```ts
+import { BrowserPilot } from "./src/sdk.js";
+
+const result = await BrowserPilot.run({
+  url: "https://example.com",
+  goal: "Verify the Example Domain heading is visible",
+  expectedText: "Example Domain",
+  model: process.env.LLM_MODEL!,
+  apiKey: process.env.LLM_API_KEY!,
+  baseUrl: "https://api.groq.com/openai/v1",
+  onEvent: console.log,
+});
+```
+
+The SDK runs the planner, executor, verifier and recovery workflow, then returns stats and a
+serializable context trace. See `examples/sdk-run.ts` for a runnable example.
+
+To package it for npm after building:
+
+```powershell
+npm run build
+npm pack
+```
+
+Consumers can import `BrowserPilot` from the package root.
+
 ```ts
 const agent = await Agent.create(...) // provider/runtime factory can be used by integrations
 await agent.act("Open the login page")

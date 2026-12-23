@@ -7,6 +7,7 @@
     "test": "vitest run",
     "e2e": "tsx src/cli.ts run examples/login.json",
     "benchmark": "tsx src/cli.ts benchmark",
+    "sdk:example": "tsx examples/sdk-run.ts",
     "doctor": "tsx src/cli.ts doctor",
     "init": "tsx src/cli.ts init",
     "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
@@ -46,6 +47,15 @@
     "vitest": "^5.1.2"
   },
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/sdk.d.ts",
+      "import": "./dist/sdk.js"
+    }
+  },
+  "types": "./dist/sdk.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
   "bin": {
     "browserpilot": "dist/cli.js"
   },
